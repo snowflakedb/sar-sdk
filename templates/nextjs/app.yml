@@ -15,6 +15,13 @@ label: '<%LABEL%>'
 description: A Next.js app running on Snowflake App Runtime.
 icon: public/icon.svg
 
+# Serverless only: the path Snowflake checks to decide whether a new version is
+# ready. Each check gives up after about 100 ms, so it points at
+# app/status/route.ts, which answers without doing any work. Without it, Snowflake
+# checks `/`, which fails once the home page waits on a query. Other compute
+# ignores it.
+health_check: /status
+
 install:
   commands:
     - ["npm", "ci", "--include=dev"]
