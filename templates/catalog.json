@@ -16,7 +16,7 @@
         "workspaces"
       ],
       "default": true,
-      "digest": "sha256:d97956bfc8006707b046b5ca47e4d301ff8af0f85125f3ff2c254a6a28a4a06b",
+      "digest": "sha256:c1985da9e05bd197828e6ea045cc5c7e3d0435372ab7700e316f8285039ee3ed",
       "files": [
         {
           "path": ".gitignore",
@@ -216,12 +216,12 @@
         {
           "path": "package-lock.json",
           "size": 224316,
-          "sha256": "2c86c2da0d9b190e53be652c23545df4b41461914dcb8ec02bdf8f1e78af8d0a"
+          "sha256": "f5a8d07231f7ced9fda5184e2a853b2431748b7a372ab965345f0432af60c80a"
         },
         {
           "path": "package.json",
           "size": 1053,
-          "sha256": "0246ed150576c4d8d7b2d4aa690b883315457d40528bc8483e6dd4632fd0711a"
+          "sha256": "7ac05a631925ef2cc07244b24fed71076381e22989bd22de83c4580a01ac6e0c"
         },
         {
           "path": "postcss.config.mjs",
