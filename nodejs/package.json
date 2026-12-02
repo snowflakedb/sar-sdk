@@ -1,6 +1,6 @@
 {
   "name": "@snowflake/sar-sdk",
-  "version": "0.1.0",
+  "version": "0.2.0-dev.1",
   "description": "Framework-neutral Snowflake App Runtime client for server-side Node.js",
   "repository": {
     "type": "git",
