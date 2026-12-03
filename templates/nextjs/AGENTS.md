@@ -2,7 +2,7 @@
 
 This project deploys as an Application Service on Snowflake via `snow app deploy`.
 
-Before you run, build, deploy, change, or operate this app, invoke the **snowflake-apps** skill with the `skill` tool. It says which commands to run and in what order.
+Before you run, build, deploy, change, or operate this app, load the **snowflake-apps** skill. It says which commands to run and in what order.
 
 ## Key APPLICATION SERVICE Commands
 
@@ -31,4 +31,4 @@ Note that a `version: 2` deploy applies the manifest declaratively, so `ALTER AP
 
 ## Next Steps
 
-For complete reference on building, developing, deploying, and operating Snowflake Apps, invoke the **snowflake-apps** skill.
+For complete reference on building, developing, deploying, and operating Snowflake Apps, load the **snowflake-apps** skill.

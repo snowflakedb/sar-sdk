@@ -159,7 +159,7 @@ export default async function Home() {
             <li className="min-w-0 rounded-xl border bg-card p-5">
               <span className="text-2xl font-semibold text-primary tabular-nums">01</span>
               <p className="mt-3 font-medium">Describe the app you want</p>
-              <p className="mt-1 text-sm text-muted-foreground">Ask Cortex Code, for example:</p>
+              <p className="mt-1 text-sm text-muted-foreground">Ask your coding agent, for example:</p>
               <CopyPrompt text="Build a page that charts daily orders from SALES.PUBLIC.ORDERS." />
             </li>
             <li className="min-w-0 rounded-xl border bg-card p-5">

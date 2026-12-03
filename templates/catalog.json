@@ -16,7 +16,7 @@
         "workspaces"
       ],
       "default": true,
-      "digest": "sha256:578895949c8df3561942da05d4372061812aa242bcd5bc8622e9c42a3985a970",
+      "digest": "sha256:4e413e8f04420085f86ca009ac4ee96eaea238dbf9ff56ae7800e23b9c2a1d3f",
       "files": [
         {
           "path": ".gitignore",
@@ -25,13 +25,13 @@
         },
         {
           "path": "AGENTS.md",
-          "size": 2254,
-          "sha256": "6335769eb7d130fac617c3527da5c4bb17c6d08ca2c46cee21764363d5644a84"
+          "size": 2228,
+          "sha256": "4d55783a62873356ec2aa0438b136d8eb1e05e2d4ccd3de4a27dafc41eac3781"
         },
         {
           "path": "README.md",
-          "size": 55265,
-          "sha256": "6e07c98c8f260b189398f3de25140bc17312e343c0e2346ab53fdcf773490156"
+          "size": 55331,
+          "sha256": "79257b26093582dcb6e9aada43618722f62164f720741c3017710ac60fa35ab6"
         },
         {
           "path": "__tests__/api/query.test.ts",
@@ -90,8 +90,8 @@
         },
         {
           "path": "app/page.tsx",
-          "size": 8479,
-          "sha256": "874d2c1409dd5c98b21bd98f2a892c15134449e1ed009cbd3189a7589aca958a"
+          "size": 8485,
+          "sha256": "4736ed90b18f74d28c67258629ee1ebcea71b07f6426561f18c8c769df96e842"
         },
         {
           "path": "app/status/route.ts",

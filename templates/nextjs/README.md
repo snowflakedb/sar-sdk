@@ -233,7 +233,7 @@ try {
 - **Fonts:** the template uses system font stacks. Choose fonts that fit the app's direction:
   1. `npm install @fontsource-variable/<font>` (for example `@fontsource-variable/fraunces`) and `import '@fontsource-variable/<font>'` in `app/layout.tsx`. The CSS family name is the font's name plus `Variable`, for example `'Fraunces Variable'`.
   2. In `app/globals.css`, point `--font-sans` / `--font-mono` in the `@theme inline` block at the new families (add a `--font-display` if you use a display face).
-  3. Do not use `next/font/google`: it downloads at build time, and the build may have no internet access. In a Snowsight workspace, a new dependency also needs the `install` phase described in the `sar-actions-workspaces` skill.
+  3. Do not use `next/font/google`: it downloads at build time, and the build may have no internet access. In a Snowsight workspace, where `npm` can't run to update `package-lock.json`, a new dependency also needs the `install` command in `app.yml` changed to `["npm", "install", "--include=dev"]`, so the build reconciles the lockfile.
 - **Atmosphere:** plain CSS is enough: a tinted or dark panel, `radial-gradient` dot or grid textures, a gradient behind the focal element. Keep it static and tied to the subject.
 
 ### Motion
@@ -269,7 +269,7 @@ If Chromium is missing, run `uv run --with playwright playwright install chromiu
 
 ## Local development
 
-> **In a Snowsight workspace, click **Preview** (or ask CoCo to open it via `sar_action open_preview`) — the commands below are for CoCo CLI / Desktop only.** The Snowsight workspace filesystem is a stage mount, so running `npm install` / `npm run dev` from the workspace shell will hang or silently fail. See the `sar-actions-workspaces` skill for the workspace flow.
+> **In a Snowsight workspace, use the workspace's preview instead — the commands below are for a local machine.** The Snowsight workspace filesystem is a stage mount, so running `npm install` / `npm run dev` from the workspace shell will hang or silently fail.
 
 ```bash
 npm install
@@ -311,7 +311,7 @@ Distinguish these from benign noise that resolves on its own: `✓ Compiled`, ho
 
 ### Verify before declaring success
 
-> **In a Snowsight workspace, verify with `sar_action open_preview` + `get_preview_logs` instead** — see the `sar-actions-workspaces` skill. The curl checks below rely on `localhost` and apply to CoCo CLI / Desktop local dev only.
+> **In a Snowsight workspace, verify with the workspace's preview and its logs instead.** The curl checks below rely on `localhost` and apply to local development only.
 
 After starting a local preview (either `npm run dev` or `npm run start`), run all three checks and confirm they pass before reporting back to the user:
 
@@ -365,7 +365,7 @@ snow app validate   # confirms the target database/schema resolve and the projec
 snow app bundle     # copies resolved artifacts to ./output/bundle so you can inspect what would be uploaded
 ```
 
-**CI/CD**: `snow app deploy` is a standard CLI command callable from any pipeline. The common pattern is `npm ci && npm test` (plus `snow app validate`) as a gate before `snow app deploy --target <name>`, authenticating via OIDC (workload identity federation) rather than long-lived credentials. Don't hand-write this: use the `ci-cd` skill for the full setup on GitHub Actions, GitLab CI, or Azure DevOps — service user, network policy, secrets, checkpoints, and verification. It detects this as a Snowflake App Runtime project and pulls the deploy-step content (which `snow app deploy` phase/target to run) from `references/cicd.md`.
+**CI/CD**: `snow app deploy` is a standard CLI command callable from any pipeline. The common pattern is `npm ci && npm test` (plus `snow app validate`) as a gate before `snow app deploy --target <name>`, authenticating via OIDC (workload identity federation) rather than long-lived credentials. `references/cicd.md` in the `snowflake-apps` skill has the deploy step (which `snow app deploy` phase and target to run at each stage), and Snowflake's [CI/CD guide](https://docs.snowflake.com/en/developer-guide/snowflake-cli/cicd/integrate-ci-cd) covers setting up the pipeline on GitHub Actions, GitLab CI, or Azure DevOps.
 
 ---
 
@@ -513,7 +513,7 @@ SNOWFLAKE_SECRET_MY_OAUTH_OAUTH_SCOPE=api.read        # optional
 3. Ensure the secret is declared under `secrets:` in `app.yml`.
 4. Remind the user to set the matching fallback env var(s) for local dev.
 
-**3. Create a new secret** — **Delegate the creation of the `SECRET` object to Coco** (Cortex Code) — do not author `CREATE SECRET` SQL as part of this skill. Once the secret exists in Snowflake, the **usage** in the app is this template's job:
+**3. Create a new secret** — Creating the `SECRET` object isn't this template's job, and a secret's value must never pass through the conversation: if your tools can create secrets securely, use them; otherwise give the user a `CREATE SECRET` statement with a placeholder for the value, to run themselves. Once the secret exists in Snowflake, the **usage** in the app is this template's job:
 
 1. Add it to `app.yml` under `secrets:` (`name` + fully-qualified `secret`).
 2. Read it in code with `snowflake.secrets`.
@@ -523,7 +523,7 @@ SNOWFLAKE_SECRET_MY_OAUTH_OAUTH_SCOPE=api.read        # optional
 
 ## Add an MCP server (only when asked)
 
-Serve the app's tools to agents such as the Cortex Code CLI at `/api/mcp`. Most apps do not need this, so the template does not ship the dependency; add it only when the user asks. `references/mcp.md` in the `snowflake-apps` skill is the contract (stateless, POST only, whose rights tools run with, how to connect); this section is the Next.js code.
+Serve the app's tools to coding agents and other MCP clients at `/api/mcp`. Most apps do not need this, so the template does not ship the dependency; add it only when the user asks. `references/mcp.md` in the `snowflake-apps` skill is the contract (stateless, POST only, whose rights tools run with, how to connect); this section is the Next.js code.
 
 1. Install the SDK and its schema library in this app:
 
@@ -535,7 +535,7 @@ Serve the app's tools to agents such as the Cortex Code CLI at `/api/mcp`. Most 
 
    ```typescript
    /**
-    * MCP server for agents such as the Cortex Code CLI. Stateless: a new server and transport per
+    * MCP server for coding agents and other MCP clients. Stateless: a new server and transport per
     * request, so it works across instances and restarts. The ingress has already signed the caller in.
     */
    import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
