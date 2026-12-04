@@ -32,8 +32,9 @@ build:
     # For standalone mode
     - ["cp", "-r", ".next/static", ".next/standalone/.next/static"]
     - ["cp", "-r", "public", ".next/standalone/public"]
-    # Avoid packaging extra node_modules since standalone includes its own
-    - ["rm", "-rf", "node_modules"]
+    # Standalone includes its own node_modules. Drop the root copy, the links into it
+    # under .next/node_modules, and the build cache in .next/cache.
+    - ["rm", "-rf", "node_modules", ".next/node_modules", ".next/cache"]
 
 run:
   command: ["node", ".next/standalone/server.js"]

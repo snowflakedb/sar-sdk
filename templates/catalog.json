@@ -16,7 +16,7 @@
         "workspaces"
       ],
       "default": true,
-      "digest": "sha256:4e413e8f04420085f86ca009ac4ee96eaea238dbf9ff56ae7800e23b9c2a1d3f",
+      "digest": "sha256:33d9584b627c2565d71ee663ac916177f339eb99089d8569c497c8ccf7a3a971",
       "files": [
         {
           "path": ".gitignore",
@@ -70,8 +70,8 @@
         },
         {
           "path": "app.yml",
-          "size": 2016,
-          "sha256": "2bd525d88b87d04ccaa3c45d6f2cb2794609a4abb9100bdc640790fa2320c2ea"
+          "size": 2132,
+          "sha256": "2cc3d264f004d7a27f9885e75250f593989c00d8252006918525ffce3c4bce60"
         },
         {
           "path": "app/api/query/route.ts",
