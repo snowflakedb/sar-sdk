@@ -34,7 +34,7 @@ query references on the server.
 npm install @snowflake/sar-sdk
 ```
 
-Before 1.0, a breaking change bumps the minor version, so `^0.1.0` never installs one. Read the
+Before 1.0, a breaking change bumps the minor version, so `^0.2.0` never installs one. Read the
 [changelog](CHANGELOG.md) before upgrading.
 
 ### Configure TypeScript

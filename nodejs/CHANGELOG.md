@@ -19,7 +19,7 @@ limitations under the License.
 
 ## Unreleased
 
-## 0.2.0-dev.1
+## 0.2.0
 
 ### Changed
 
@@ -33,6 +33,10 @@ limitations under the License.
 - The SDK now depends on `snowflake-sdk` 3.4.1 instead of 3.4.0. That release changes how the
   driver handles a failed session token renewal: requests queued during the renewal fail instead
   of being sent, and reading a result on the disconnected connection reports the original error.
+
+## 0.2.0-dev.1
+
+Development release of the changes listed under 0.2.0.
 
 ## 0.1.0
 
