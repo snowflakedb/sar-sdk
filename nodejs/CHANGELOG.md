@@ -19,6 +19,15 @@ limitations under the License.
 
 ## Unreleased
 
+### Changed
+
+- The SDK now depends on `undici` 6.29.2 instead of 6.29.1. The release fixes a crash in the HTTP/1.1
+  client: a server that closed the connection while a response body was waiting on backpressure could
+  end the process with an `AssertionError`, and this affected the SDK's `fetch` calls. It also fixes
+  proxy handling in `EnvHttpProxyAgent`, which the SDK uses for its HTTP requests. The SDK passes no
+  TLS or header options to it and rejects redirects, so the other fixes in the release don't change
+  its behavior.
+
 ## 0.2.0
 
 ### Changed

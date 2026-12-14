@@ -132,7 +132,7 @@
   "dependencies": {
     "smol-toml": "1.9.1",
     "snowflake-sdk": "3.4.1",
-    "undici": "6.29.1"
+    "undici": "6.29.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
