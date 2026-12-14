@@ -396,6 +396,21 @@ describe("fromPlatform", () => {
     vi.stubEnv("SNOWFLAKE_ACCOUNT", "test");
     expect(fromPlatform().accessUrl).toBe("https://platform.example.invalid");
   });
+  it.each(["SNOWFLAKE_USER", "SNOWFLAKE_USERNAME", "SNOWFLAKE_LOGIN_NAME"])(
+    "ignores %s: the token identifies the user, and a username that differs from it fails the login",
+    (variable) => {
+      mountedFiles.set(platformToken, "spcs.first");
+      vi.stubEnv("SNOWFLAKE_ACCOUNT", "test");
+      vi.stubEnv("SNOWFLAKE_ROLE", "APP_ROLE");
+      vi.stubEnv(variable, "someone-else");
+      const options = createConnectionOptions(fromPlatform());
+      expect(fromPlatform()).not.toHaveProperty("username");
+      expect(options.getOwnerOptions()).toMatchObject({ role: "APP_ROLE", authenticator: "OAUTH" });
+      expect(options.getOwnerOptions()).not.toHaveProperty("username");
+      // A caller's login sends the viewer's token, so the owner's name must not ride along.
+      expect(options.getCallerOptions("caller")).not.toHaveProperty("username");
+    },
+  );
   it("fails closed when the mounted token is removed or empty", () => {
     mountedFiles.set(platformToken, "spcs.first");
     vi.stubEnv("SNOWFLAKE_ACCOUNT", "test");

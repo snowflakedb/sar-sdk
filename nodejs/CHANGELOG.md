@@ -28,6 +28,15 @@ limitations under the License.
   TLS or header options to it and rejects redirects, so the other fixes in the release don't change
   its behavior.
 
+### Fixed
+
+- `fromPlatform()`, and `fromDefault()` when it reads the platform token, no longer copy a username
+  from `SNOWFLAKE_USER`, `SNOWFLAKE_USERNAME`, or `SNOWFLAKE_LOGIN_NAME`. The platform token already
+  identifies the user, and the server rejects a login whose username differs from the token's user
+  (error 390309). That happened in a Workspaces preview for a user whose Snowflake name differs from
+  their login name, such as an SSO or SCIM user, and for every caller's-rights query in an app that
+  set one of these variables itself. Profiles read by `fromToml()` keep their `user`.
+
 ## 0.2.0
 
 ### Changed

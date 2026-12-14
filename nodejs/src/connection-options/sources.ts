@@ -44,7 +44,11 @@ function withTokenFile(options: snowflake.ConnectionOptions, filename: string) {
   });
 }
 
-const contextKeys = ["account", "username", "warehouse", "database", "schema", "role"];
+// Not "username": the platform token already identifies the user, and the server rejects a login
+// whose username differs from the token's user, as it does when a sandbox sets the user's NAME
+// and the user logs in with a different LOGIN_NAME. Caller options reuse these fields with the
+// caller's token, so a username would also name the owner for every viewer.
+const contextKeys = ["account", "warehouse", "database", "schema", "role"];
 
 /** The driver option that caches each interactive login's token between sessions. */
 const loginCaches: Record<string, "clientStoreTemporaryCredential" | "clientRequestMFAToken"> = {
