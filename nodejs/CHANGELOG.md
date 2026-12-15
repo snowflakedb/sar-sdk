@@ -19,6 +19,8 @@ limitations under the License.
 
 ## Unreleased
 
+## 0.3.0
+
 ### Changed
 
 - The SDK now depends on `undici` 6.29.2 instead of 6.29.1. The release fixes a crash in the HTTP/1.1
@@ -30,12 +32,14 @@ limitations under the License.
 
 ### Fixed
 
-- `fromPlatform()`, and `fromDefault()` when it reads the platform token, no longer copy a username
-  from `SNOWFLAKE_USER`, `SNOWFLAKE_USERNAME`, or `SNOWFLAKE_LOGIN_NAME`. The platform token already
-  identifies the user, and the server rejects a login whose username differs from the token's user
-  (error 390309). That happened in a Workspaces preview for a user whose Snowflake name differs from
-  their login name, such as an SSO or SCIM user, and for every caller's-rights query in an app that
-  set one of these variables itself. Profiles read by `fromToml()` keep their `user`.
+- **Breaking:** the options `fromPlatform()` returns, and `fromDefault()` when it reads the platform
+  token, no longer include a `username` copied from `SNOWFLAKE_USER`, `SNOWFLAKE_USERNAME`, or
+  `SNOWFLAKE_LOGIN_NAME`, so code that reads `username` from them gets `undefined`. The platform
+  token already identifies the user, and the server rejects a login whose username differs from the
+  token's user (error 390309). That happened in a Workspaces preview for a user whose Snowflake name
+  differs from their login name, such as an SSO or SCIM user, and for every caller's-rights query in
+  an app that set one of these variables itself. If you need the name, read the environment variable
+  yourself or run `SELECT CURRENT_USER()`. Profiles read by `fromToml()` keep their `user`.
 
 ## 0.2.0
 
